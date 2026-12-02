@@ -12,7 +12,7 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U redline -d redlinedb"]
+      test: [ "CMD-SHELL", "pg_isready -U redline -d redlinedb" ]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -40,11 +40,17 @@ services:
     depends_on:
       - backend
 
-  # ai-service:
-  #   build: ./ai-service
-  #   container_name: redline-ai
-  #   ports:
-  #     - "8000:8000"
+  ai-service:
+    build: ./ai-service
+    container_name: redline-ai
+    ports:
+      - "8000:8000"
+    environment:
+      HF_HUB_CACHE: /app/.cache/huggingface
+    volumes:
+      - hf_cache:/app/.cache/huggingface
+
 
 volumes:
   postgres_data:
+  hf_cache:
