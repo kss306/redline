@@ -41,7 +41,7 @@ class LayaAnswerResult(BaseModel):
 class HealthResponse(BaseModel):
     status: str
     model_loaded: bool
-    version: str = "0.1.0"
+    version: str
 
 
 class DecisionRequest(BaseModel):
