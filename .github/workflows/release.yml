@@ -9,6 +9,20 @@ jobs:
   build-and-test:
     name: Build & Test
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:19
+        env:
+          POSTGRES_DB: redlinedb
+          POSTGRES_USER: redline
+          POSTGRES_PASSWORD: redline
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
     outputs:
       version: ${{ steps.extract_version.outputs.version }}
     steps:

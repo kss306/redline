@@ -47,6 +47,7 @@ services:
       - "8000:8000"
     environment:
       HF_HUB_CACHE: /app/.cache/huggingface
+      APP_VERSION: ${APP_VERSION:-dev}
     volumes:
       - hf_cache:/app/.cache/huggingface
 
