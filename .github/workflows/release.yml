@@ -1,0 +1,92 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+jobs:
+  build-and-test:
+    name: Build & Test
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:19
+        env:
+          POSTGRES_DB: redlinedb
+          POSTGRES_USER: redline
+          POSTGRES_PASSWORD: redline
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    outputs:
+      version: ${{ steps.extract_version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Extract version from tag
+        id: extract_version
+        run: echo "version=${GITHUB_REF_NAME#v}" >> $GITHUB_OUTPUT
+
+      - uses: actions/setup-java@v6
+        with:
+          java-version: '25'
+          distribution: temurin
+          cache: maven
+
+      - name: Build and test backend
+        working-directory: backend
+        run: mvn verify -Drevision=${{ steps.extract_version.outputs.version }}
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '25'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: Lint
+        working-directory: frontend
+        run: npm run lint
+
+      - name: Build frontend
+        working-directory: frontend
+        run: npm run build
+        env:
+          VITE_APP_VERSION: ${{ steps.extract_version.outputs.version }}
+
+  deploy:
+    name: Deploy
+    needs: build-and-test
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Deploy
+        run: docker compose up --build -d
+        env:
+          APP_VERSION: ${{ needs.build-and-test.outputs.version }}
+
+  release:
+    name: Create GitHub Release
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Create Release
+        run: |
+          gh release create ${{ github.ref_name }} \
+            --generate-notes \
+            --title "${{ github.ref_name }}"
+        env:
+          GH_TOKEN: ${{ github.token }}
