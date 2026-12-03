@@ -1,7 +1,18 @@
 package de.redline.backend.service.generator;
 
-import de.redline.backend.entity.*;
-import de.redline.backend.repository.*;
+import de.redline.backend.entity.booking.RatePlanEntity;
+import de.redline.backend.entity.booking.RentalStationEntity;
+import de.redline.backend.entity.fleet.VehicleCategoryEntity;
+import de.redline.backend.entity.fleet.VehicleCategoryRateEntity;
+import de.redline.backend.entity.fleet.VehicleMakeEntity;
+import de.redline.backend.entity.fleet.VehicleModelEntity;
+import de.redline.backend.entity.tenant.TenantEntity;
+import de.redline.backend.repository.booking.RatePlanRepository;
+import de.redline.backend.repository.booking.RentalStationRepository;
+import de.redline.backend.repository.fleet.VehicleCategoryRateRepository;
+import de.redline.backend.repository.fleet.VehicleMakeRepository;
+import de.redline.backend.repository.fleet.VehicleModelRepository;
+import de.redline.backend.repository.tenant.TenantRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;

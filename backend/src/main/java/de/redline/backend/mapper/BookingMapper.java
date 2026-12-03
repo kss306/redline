@@ -1,7 +1,7 @@
 package de.redline.backend.mapper;
 
 import de.redline.backend.dto.response.BookingResponse;
-import de.redline.backend.entity.RentalBookingEntity;
+import de.redline.backend.entity.booking.RentalBookingEntity;
 import org.springframework.stereotype.Component;
 
 @Component

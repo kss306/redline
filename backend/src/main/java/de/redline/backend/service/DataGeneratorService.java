@@ -2,7 +2,14 @@ package de.redline.backend.service;
 
 import de.redline.backend.dto.request.DataGeneratorRequest;
 import de.redline.backend.dto.response.DataGeneratorResponse;
-import de.redline.backend.entity.*;
+import de.redline.backend.entity.auth.PermissionEntity;
+import de.redline.backend.entity.auth.RoleEntity;
+import de.redline.backend.entity.booking.ExtraServiceEntity;
+import de.redline.backend.entity.customer.CustomerEntity;
+import de.redline.backend.entity.customer.LoyaltyTierEntity;
+import de.redline.backend.entity.fleet.FleetVehicleEntity;
+import de.redline.backend.entity.fleet.VehicleCategoryEntity;
+import de.redline.backend.entity.tenant.TenantEntity;
 import de.redline.backend.service.generator.*;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

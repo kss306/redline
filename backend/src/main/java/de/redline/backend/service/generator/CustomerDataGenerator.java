@@ -1,9 +1,9 @@
 package de.redline.backend.service.generator;
 
-import de.redline.backend.entity.CustomerEntity;
-import de.redline.backend.entity.LoyaltyTierEntity;
-import de.redline.backend.entity.TenantEntity;
-import de.redline.backend.repository.CustomerRepository;
+import de.redline.backend.entity.customer.CustomerEntity;
+import de.redline.backend.entity.customer.LoyaltyTierEntity;
+import de.redline.backend.entity.tenant.TenantEntity;
+import de.redline.backend.repository.customer.CustomerRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;

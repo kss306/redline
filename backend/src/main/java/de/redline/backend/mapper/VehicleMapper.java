@@ -1,7 +1,7 @@
 package de.redline.backend.mapper;
 
 import de.redline.backend.dto.response.VehicleResponse;
-import de.redline.backend.entity.FleetVehicleEntity;
+import de.redline.backend.entity.fleet.FleetVehicleEntity;
 import org.springframework.stereotype.Component;
 
 @Component
