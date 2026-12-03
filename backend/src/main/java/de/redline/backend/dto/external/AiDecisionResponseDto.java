@@ -1,8 +1,9 @@
 package de.redline.backend.dto.external;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Map;
 
 public record AiDecisionResponseDto(
     Map<String, Object> answers,
-    String modelUsed
+    @JsonProperty("model_used") String modelUsed
 ) {}
