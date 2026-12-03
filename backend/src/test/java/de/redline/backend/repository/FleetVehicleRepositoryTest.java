@@ -129,6 +129,56 @@ class FleetVehicleRepositoryTest extends AbstractRepositoryTest {
   }
 
   @Test
+  void shouldFindByTenantWithFilters_allFilters() {
+    fleetVehicleRepository.save(FleetVehicleEntity.builder()
+        .tenant(tenant).vin("VIN0000000000010").make(make).model(model)
+        .category(categoryPremium).homeStation(station).currentStatus("AVAILABLE").build());
+    fleetVehicleRepository.save(FleetVehicleEntity.builder()
+        .tenant(tenant).vin("VIN0000000000011").make(make).model(model)
+        .category(categoryEconomy).homeStation(station).currentStatus("AVAILABLE").build());
+    fleetVehicleRepository.save(FleetVehicleEntity.builder()
+        .tenant(tenant).vin("VIN0000000000012").make(make).model(model)
+        .category(categoryPremium).homeStation(station).currentStatus("IN_USE").build());
+
+    var result = fleetVehicleRepository.findByTenantWithFilters(tenant, "AVAILABLE", categoryPremium);
+
+    assertThat(result).hasSize(1);
+    assertThat(result.getFirst().getVin()).isEqualTo("VIN0000000000010");
+  }
+
+  @Test
+  void shouldFindByTenantWithFilters_statusOnly() {
+    fleetVehicleRepository.save(FleetVehicleEntity.builder()
+        .tenant(tenant).vin("VIN0000000000013").make(make).model(model)
+        .category(categoryPremium).homeStation(station).currentStatus("AVAILABLE").build());
+    fleetVehicleRepository.save(FleetVehicleEntity.builder()
+        .tenant(tenant).vin("VIN0000000000014").make(make).model(model)
+        .category(categoryEconomy).homeStation(station).currentStatus("AVAILABLE").build());
+    fleetVehicleRepository.save(FleetVehicleEntity.builder()
+        .tenant(tenant).vin("VIN0000000000015").make(make).model(model)
+        .category(categoryPremium).homeStation(station).currentStatus("MAINTENANCE").build());
+
+    var result = fleetVehicleRepository.findByTenantWithFilters(tenant, "AVAILABLE", null);
+
+    assertThat(result).hasSize(2);
+  }
+
+  @Test
+  void shouldFindByTenantWithFilters_noFilters() {
+    fleetVehicleRepository.save(FleetVehicleEntity.builder()
+        .tenant(tenant).vin("VIN0000000000016").make(make).model(model)
+        .category(categoryPremium).homeStation(station).currentStatus("AVAILABLE").build());
+    fleetVehicleRepository.save(FleetVehicleEntity.builder()
+        .tenant(tenant).vin("VIN0000000000017").make(make).model(model)
+        .category(categoryEconomy).homeStation(station).currentStatus("IN_USE").build());
+
+    var result = fleetVehicleRepository.findByTenantWithFilters(tenant, null, null);
+
+    assertThat(result).hasSize(2);
+  }
+
+
+  @Test
   void shouldUpdateStatus() {
     FleetVehicleEntity vehicle = fleetVehicleRepository.save(FleetVehicleEntity.builder()
         .tenant(tenant).vin("VIN0000000000006").make(make).model(model)
