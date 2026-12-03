@@ -28,6 +28,25 @@ public class GlobalExceptionHandler {
         ));
   }
 
+  @ExceptionHandler({
+      TenantNotFoundException.class,
+      VehicleCategoryNotFoundException.class,
+      CustomerNotFoundException.class,
+      RentalStationNotFoundException.class
+  })
+  public ResponseEntity<Map<String, Object>> handleNotFoundException(RuntimeException ex) {
+    log.warn("Ressource nicht gefunden: {}", ex.getMessage());
+    return ResponseEntity
+        .status(HttpStatus.NOT_FOUND)
+        .body(Map.of(
+            "status", 404,
+            "error", "NOT_FOUND",
+            "message", ex.getMessage(),
+            "timestamp", Instant.now().toString()
+        ));
+  }
+
+
   @ExceptionHandler(MethodArgumentNotValidException.class)
   public ResponseEntity<Map<String, Object>> handleValidationException(
       MethodArgumentNotValidException ex) {

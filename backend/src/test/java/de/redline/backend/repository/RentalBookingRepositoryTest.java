@@ -143,6 +143,25 @@ class RentalBookingRepositoryTest extends AbstractRepositoryTest {
   }
 
   @Test
+  void shouldFindByCustomerOrderByCreatedAtDesc() {
+    rentalBookingRepository.save(RentalBookingEntity.builder()
+        .tenant(tenant).bookingRef("RL-2026-ORD001").bookingStatus("RETURNED")
+        .bookingType('S').customer(customer).requestedCategory(category)
+        .pickupStation(station).returnStation(station)
+        .scheduledPickupAt(LocalDateTime.now().minusDays(10)).build());
+    rentalBookingRepository.save(RentalBookingEntity.builder()
+        .tenant(tenant).bookingRef("RL-2026-ORD002").bookingStatus("CONFIRMED")
+        .bookingType('S').customer(customer).requestedCategory(category)
+        .pickupStation(station).returnStation(station)
+        .scheduledPickupAt(LocalDateTime.now().plusDays(1)).build());
+
+    var result = rentalBookingRepository.findByCustomerOrderByCreatedAtDesc(customer);
+
+    assertThat(result).hasSize(2);
+    assertThat(result.getFirst().getBookingRef()).isEqualTo("RL-2026-ORD002");
+  }
+
+  @Test
   void shouldAssignVehicleAndCheckOut() {
     RentalBookingEntity booking = rentalBookingRepository.save(RentalBookingEntity.builder()
         .tenant(tenant).bookingRef("RL-2026-00008").bookingStatus("CONFIRMED")

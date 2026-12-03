@@ -15,4 +15,6 @@ public interface RentalBookingRepository extends JpaRepository<RentalBookingEnti
   List<RentalBookingEntity> findByTenantAndBookingStatus(TenantEntity tenant, String bookingStatus);
 
   List<RentalBookingEntity> findByCustomer(CustomerEntity customer);
+
+  List<RentalBookingEntity> findByCustomerOrderByCreatedAtDesc(CustomerEntity customer);
 }
