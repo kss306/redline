@@ -47,8 +47,22 @@ The backend follows a strict layered architecture enforced by ArchUnit at test t
 de.redline.backend/
 ├── controller/     HTTP layer — request/response handling
 ├── service/        Business logic and orchestration
-├── repository/     JPA repositories
-├── entity/         JPA entities
+├── repository/     JPA repositories, organized by domain aggregate
+│   ├── fleet/
+│   ├── booking/
+│   ├── customer/
+│   ├── tenant/
+│   ├── auth/
+│   ├── config/
+│   └── audit/
+├── entity/         JPA entities, organized by domain aggregate
+│   ├── fleet/      FleetVehicle, Make, Model, Category, Equipment, Damage, Inspection, Maintenance
+│   ├── booking/    RentalBooking, Extra, Passenger, Accounting, ExtraService, Payment, Statement, Station, RatePlan
+│   ├── customer/   Customer, LoyaltyTier
+│   ├── tenant/     Tenant
+│   ├── auth/       AppUser, Role, Permission, RolePermission, UserRoleAssignment
+│   ├── config/     ConfigBundle, ConfigItem, AppConfigBundle, AppConfigItem
+│   └── audit/      AuditLog
 ├── client/         External HTTP clients (ai-service)
 ├── dto/
 │   ├── request/    Incoming DTOs from clients
