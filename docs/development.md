@@ -79,7 +79,7 @@ cd backend
 ./mvnw test
 ```
 
-Runs unit tests, `@WebMvcTest` slices, and ArchUnit architecture tests. No running database required — JPA tests use H2 in-memory.
+Runs unit tests, `@WebMvcTest` slices, `@DataJpaTest` repository tests, and ArchUnit architecture tests. All database tests use **Testcontainers** — a real PostgreSQL container is started automatically. Docker must be running.
 
 ## Environment variables
 
