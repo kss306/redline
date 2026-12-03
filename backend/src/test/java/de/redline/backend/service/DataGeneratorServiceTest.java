@@ -3,10 +3,10 @@ package de.redline.backend.service;
 import de.redline.backend.AbstractIntegrationTest;
 import de.redline.backend.dto.request.DataGeneratorRequest;
 import de.redline.backend.dto.response.DataGeneratorResponse;
-import de.redline.backend.repository.FleetVehicleRepository;
-import de.redline.backend.repository.RentalBookingRepository;
-import de.redline.backend.repository.CustomerRepository;
-import de.redline.backend.repository.TenantRepository;
+import de.redline.backend.repository.fleet.FleetVehicleRepository;
+import de.redline.backend.repository.booking.RentalBookingRepository;
+import de.redline.backend.repository.customer.CustomerRepository;
+import de.redline.backend.repository.tenant.TenantRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 

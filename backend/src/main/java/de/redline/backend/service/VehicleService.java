@@ -1,13 +1,13 @@
 package de.redline.backend.service;
 
 import de.redline.backend.dto.response.VehicleResponse;
-import de.redline.backend.entity.VehicleCategoryEntity;
+import de.redline.backend.entity.fleet.VehicleCategoryEntity;
 import de.redline.backend.exception.TenantNotFoundException;
 import de.redline.backend.exception.VehicleCategoryNotFoundException;
 import de.redline.backend.mapper.VehicleMapper;
-import de.redline.backend.repository.FleetVehicleRepository;
-import de.redline.backend.repository.TenantRepository;
-import de.redline.backend.repository.VehicleCategoryRepository;
+import de.redline.backend.repository.fleet.FleetVehicleRepository;
+import de.redline.backend.repository.tenant.TenantRepository;
+import de.redline.backend.repository.fleet.VehicleCategoryRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;

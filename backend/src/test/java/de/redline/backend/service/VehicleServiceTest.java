@@ -1,17 +1,17 @@
 package de.redline.backend.service;
 
 import de.redline.backend.dto.response.VehicleResponse;
-import de.redline.backend.entity.FleetVehicleEntity;
-import de.redline.backend.entity.TenantEntity;
-import de.redline.backend.entity.VehicleCategoryEntity;
-import de.redline.backend.entity.VehicleMakeEntity;
-import de.redline.backend.entity.VehicleModelEntity;
+import de.redline.backend.entity.fleet.FleetVehicleEntity;
+import de.redline.backend.entity.tenant.TenantEntity;
+import de.redline.backend.entity.fleet.VehicleCategoryEntity;
+import de.redline.backend.entity.fleet.VehicleMakeEntity;
+import de.redline.backend.entity.fleet.VehicleModelEntity;
 import de.redline.backend.exception.TenantNotFoundException;
 import de.redline.backend.exception.VehicleCategoryNotFoundException;
 import de.redline.backend.mapper.VehicleMapper;
-import de.redline.backend.repository.FleetVehicleRepository;
-import de.redline.backend.repository.TenantRepository;
-import de.redline.backend.repository.VehicleCategoryRepository;
+import de.redline.backend.repository.fleet.FleetVehicleRepository;
+import de.redline.backend.repository.tenant.TenantRepository;
+import de.redline.backend.repository.fleet.VehicleCategoryRepository;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;

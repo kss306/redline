@@ -1,7 +1,15 @@
 package de.redline.backend.service.generator;
 
-import de.redline.backend.entity.*;
-import de.redline.backend.repository.*;
+import de.redline.backend.entity.auth.AppUserEntity;
+import de.redline.backend.entity.auth.PermissionEntity;
+import de.redline.backend.entity.auth.RoleEntity;
+import de.redline.backend.entity.auth.RolePermissionEntity;
+import de.redline.backend.entity.auth.UserRoleAssignmentEntity;
+import de.redline.backend.entity.tenant.TenantEntity;
+import de.redline.backend.repository.auth.AppUserRepository;
+import de.redline.backend.repository.auth.RolePermissionRepository;
+import de.redline.backend.repository.auth.RoleRepository;
+import de.redline.backend.repository.auth.UserRoleAssignmentRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

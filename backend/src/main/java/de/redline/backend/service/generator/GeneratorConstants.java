@@ -1,6 +1,6 @@
 package de.redline.backend.service.generator;
 
-import de.redline.backend.entity.TenantEntity;
+import de.redline.backend.entity.tenant.TenantEntity;
 
 import java.util.Random;
 
