@@ -1,0 +1,28 @@
+import type {AiHealthResponse, DecideRequest, DecideResponse} from "../types/api"
+
+const BASE_URL = "/api"
+
+export async function fetchAiStatus(): Promise<AiHealthResponse> {
+  const response = await fetch(`${BASE_URL}/status`)
+
+  if (!response.ok) {
+    throw new Error(`Status check failed: ${response.status}`)
+  }
+
+  return await response.json() as AiHealthResponse
+}
+
+export async function postDecide(request: DecideRequest): Promise<DecideResponse> {
+  const response = await fetch(`${BASE_URL}/decide`, {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify(request),
+  })
+
+  if (!response.ok) {
+    const errorText = await response.text()
+    throw new Error(`Decide failed (${response.status}): ${errorText}`)
+  }
+
+  return await response.json() as DecideResponse
+}
