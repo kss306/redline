@@ -18,13 +18,13 @@ export interface LayaNoul {
 export type LayaQuestion = LayaChoice | LayaScore | LayaNoul
 
 export interface LayaAnswerResult {
-  choice?: string
-  score?: number
-  noul?: number
-  probabilities?: Record<string, number>
-  prediction_set?: string[]
+  choice?: string | null
+  score?: number | null
+  noul?: number | null
+  probabilities?: Record<string, number> | null
+  prediction_set?: string[] | null
   abstain: boolean
   route: "auto" | "review"
-  answer_confidence?: number
-  unbound?: boolean
+  answer_confidence?: number | null
+  unbound?: boolean | null
 }

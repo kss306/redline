@@ -21,7 +21,12 @@ export async function postDecide(request: DecideRequest): Promise<DecideResponse
 
   if (!response.ok) {
     const errorText = await response.text()
-    throw new Error(`Decide failed (${response.status}): ${errorText}`)
+    let message = `Anfrage fehlgeschlagen (${response.status})`
+    try {
+      const errorJson = JSON.parse(errorText) as { message?: string }
+      if (errorJson.message !== undefined) message = errorJson.message
+    } catch { /* kein valides json */ }
+    throw new Error(message)
   }
 
   return await response.json() as DecideResponse
