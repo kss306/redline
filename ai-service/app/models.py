@@ -28,7 +28,7 @@ LayaQuestion = LayaChoice | LayaScore | LayaNoul
 
 class LayaAnswerResult(BaseModel):
     choice: str | None = None
-    score: int | None = None
+    score: float | None = None
     noul: float | None = None
     probabilities: dict[str, float] | None = None
     prediction_set: list[str] | None = None
