@@ -31,7 +31,7 @@ class ArchitectureTest {
           .whereLayer("Controller").mayOnlyAccessLayers("Service", "DTO", "Exception")
           .whereLayer("Service").mayOnlyAccessLayers("Repository", "Client", "Mapper", "DTO", "Entity", "Exception")
           .whereLayer("Repository").mayOnlyAccessLayers("Entity")
-          .whereLayer("Client").mayOnlyAccessLayers("DTO")
+          .whereLayer("Client").mayOnlyAccessLayers("DTO", "Exception")
           .whereLayer("Mapper").mayOnlyAccessLayers("Entity", "DTO")
           .whereLayer("Entity").mayNotAccessAnyLayer()
           .whereLayer("DTO").mayNotAccessAnyLayer()

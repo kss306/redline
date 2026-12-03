@@ -35,7 +35,7 @@ class AiServiceClientTest {
         .andExpect(method(HttpMethod.GET))
         .andRespond(withSuccess(
             """
-            {"status":"ok","modelLoaded":false,"version":"dev"}
+            {"status":"ok","model_loaded":false,"version":"dev"}
             """,
             MediaType.APPLICATION_JSON));
 
@@ -53,7 +53,7 @@ class AiServiceClientTest {
         .andExpect(method(HttpMethod.POST))
         .andRespond(withSuccess(
             """
-            {"answers":{"kategorie":{"choice":"suv"}},"modelUsed":"multilingual"}
+            {"answers":{"kategorie":{"choice":"suv"}},"model_used":"multilingual"}
             """,
             MediaType.APPLICATION_JSON));
 
