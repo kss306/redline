@@ -6,6 +6,6 @@ import jakarta.validation.constraints.NotBlank;
 
 public record StartTestRunRequest(
     @NotBlank String tenantSlug,
-    @Min(1) @Max(500) int sessionCount,
-    @Min(1) @Max(50) int concurrency
+    @Min(1) @Max(5000) int sessionCount,
+    @Min(1) @Max(500) int concurrency
 ) {}
