@@ -24,6 +24,148 @@ Returns the health status of the ai-service, including whether the Laya model ha
 | `model_loaded` | `boolean` | `true` once Laya has loaded the model weights |
 | `version` | `string` | App version from the `APP_VERSION` env var, `"dev"` by default |
 
+### POST /api/generator/run
+
+Generates test data for all 7 tenants. Idempotent — safe to run multiple times.
+
+**Request body**
+
+```json
+{
+  "vehiclesPerTenant": 10,
+  "customersPerTenant": 20,
+  "bookingsPerTenant": 30,
+  "resetFirst": false
+}
+```
+
+| Field | Type | Default | Description |
+|---|---|---|---|
+| `vehiclesPerTenant` | `integer` | `10` | Fleet vehicles to create per tenant |
+| `customersPerTenant` | `integer` | `20` | Customers to create per tenant |
+| `bookingsPerTenant` | `integer` | `30` | Bookings to create per tenant |
+| `resetFirst` | `boolean` | `false` | Deletes all existing data before generating |
+
+**Response**
+
+```json
+{
+  "tenantsProcessed": 7,
+  "vehiclesCreated": 70,
+  "customersCreated": 140,
+  "bookingsCreated": 210,
+  "durationMs": 1843
+}
+```
+
+### GET /api/vehicles
+
+Returns fleet vehicles for a tenant, with optional filters.
+
+**Query parameters**
+
+| Parameter | Required | Description |
+|---|---|---|
+| `tenantSlug` | yes | Tenant identifier, e.g. `redline-central` |
+| `status` | no | Filter by vehicle status, e.g. `AVAILABLE`, `IN_USE`, `MAINTENANCE` |
+| `category` | no | Filter by category code, e.g. `PREMIUM`, `ECONOMY` |
+
+**Response** — array of vehicle objects, empty array if no results.
+
+```json
+[
+  {
+    "id": 1,
+    "vin": "NEXON0000000000001",
+    "make": "Nexon Motors",
+    "model": "Cruiser",
+    "category": "Premium",
+    "categoryCode": "PREMIUM",
+    "currentStatus": "AVAILABLE",
+    "registrationPlate": "M-RL-1234",
+    "modelYear": 2024,
+    "colorName": "Pearl White",
+    "fuelType": "PETROL",
+    "transmission": "AUTOMATIC",
+    "seatCount": 5
+  }
+]
+```
+
+**Errors**
+
+| Status | Error code | Cause |
+|---|---|---|
+| `400` | — | `tenantSlug` parameter missing |
+| `404` | `NOT_FOUND` | Tenant or category does not exist |
+
+### POST /api/bookings
+
+Creates a new rental booking. Returns `201 Created` with a `Location` header pointing to the new resource.
+
+**Request body**
+
+```json
+{
+  "tenantSlug": "redline-central",
+  "customerId": 42,
+  "categoryCode": "PREMIUM",
+  "pickupStationCode": "MUC-AIRPORT",
+  "returnStationCode": "MUC-AIRPORT",
+  "scheduledPickupAt": "2026-12-20T10:00:00",
+  "scheduledReturnAt": "2026-12-23T10:00:00"
+}
+```
+
+| Field | Required | Description |
+|---|---|---|
+| `tenantSlug` | yes | Tenant identifier |
+| `customerId` | yes | Internal customer ID |
+| `categoryCode` | yes | Requested vehicle category |
+| `pickupStationCode` | yes | Pickup station code within the tenant |
+| `returnStationCode` | yes | Return station code within the tenant |
+| `scheduledPickupAt` | yes | ISO 8601 datetime |
+| `scheduledReturnAt` | no | ISO 8601 datetime |
+
+**Response** — `201 Created`, `Location: /api/bookings/{id}`
+
+```json
+{
+  "id": 100,
+  "bookingRef": "RL-2026-A1B2C3D4",
+  "bookingStatus": "CONFIRMED",
+  "customerId": 42,
+  "customerName": "Max Mustermann",
+  "categoryCode": "PREMIUM",
+  "pickupStationCode": "MUC-AIRPORT",
+  "returnStationCode": "MUC-AIRPORT",
+  "scheduledPickupAt": "2026-12-20T10:00:00",
+  "scheduledReturnAt": "2026-12-23T10:00:00",
+  "totalAmountEur": null
+}
+```
+
+**Errors**
+
+| Status | Error code | Cause |
+|---|---|---|
+| `400` | `VALIDATION_FAILED` | Missing required fields |
+| `404` | `NOT_FOUND` | Tenant, customer, category, or station not found |
+
+### GET /api/customers/{customerId}/bookings
+
+Returns all bookings for a customer, sorted by creation date descending.
+
+**Path parameter** — `customerId`: internal customer ID.
+
+**Response** — array of booking objects in the same shape as the `POST /api/bookings` response. Empty array if the customer has no bookings.
+
+**Errors**
+
+| Status | Error code | Cause |
+|---|---|---|
+| `404` | `NOT_FOUND` | Customer does not exist |
+
 ### POST /api/decide
 
 Sends a state and a set of Laya questions to the ai-service and returns structured decisions.

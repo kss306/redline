@@ -11,4 +11,6 @@ public interface CustomerRepository extends JpaRepository<CustomerEntity, Long> 
   Optional<CustomerEntity> findByTenantAndCustomerNumber(TenantEntity tenant, String customerNumber);
 
   Optional<CustomerEntity> findByTenantAndEmail(TenantEntity tenant, String email);
+
+  Optional<CustomerEntity> findFirstByTenant(TenantEntity tenant);
 }

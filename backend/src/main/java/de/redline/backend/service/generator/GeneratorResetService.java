@@ -31,6 +31,9 @@ import de.redline.backend.repository.fleet.VehicleEquipmentAssignmentRepository;
 import de.redline.backend.repository.fleet.VehicleEquipmentTypeRepository;
 import de.redline.backend.repository.fleet.VehicleMakeRepository;
 import de.redline.backend.repository.fleet.VehicleModelRepository;
+import de.redline.backend.repository.session.CustomerSessionRepository;
+import de.redline.backend.repository.session.TestRunRepository;
+import de.redline.backend.repository.session.TestRunSessionSampleRepository;
 import de.redline.backend.repository.tenant.TenantRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -63,6 +66,7 @@ public class GeneratorResetService {
   private final RoleRepository roleRepository;
   private final PermissionRepository permissionRepository;
   private final AppUserRepository appUserRepository;
+  private final CustomerSessionRepository customerSessionRepository;
   private final CustomerRepository customerRepository;
   private final VehicleCategoryRateRepository vehicleCategoryRateRepository;
   private final RatePlanRepository ratePlanRepository;
@@ -73,6 +77,8 @@ public class GeneratorResetService {
   private final VehicleModelRepository vehicleModelRepository;
   private final VehicleMakeRepository vehicleMakeRepository;
   private final VehicleCategoryRepository vehicleCategoryRepository;
+  private final TestRunSessionSampleRepository testRunSessionSampleRepository;
+  private final TestRunRepository testRunRepository;
   private final TenantRepository tenantRepository;
 
   @Transactional
@@ -99,6 +105,7 @@ public class GeneratorResetService {
     roleRepository.deleteAll();
     permissionRepository.deleteAll();
     appUserRepository.deleteAll();
+    customerSessionRepository.deleteAll();
     customerRepository.deleteAll();
     vehicleCategoryRateRepository.deleteAll();
     ratePlanRepository.deleteAll();
@@ -109,6 +116,8 @@ public class GeneratorResetService {
     vehicleModelRepository.deleteAll();
     vehicleMakeRepository.deleteAll();
     vehicleCategoryRepository.deleteAll();
+    testRunSessionSampleRepository.deleteAll();
+    testRunRepository.deleteAll();
     tenantRepository.deleteAll();
     log.info("Reset complete.");
   }
