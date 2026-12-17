@@ -54,6 +54,15 @@ public class TestRunEntity {
 
   private Double throughputPerSecond;
 
+  private Long p50Ms;
+  private Long p95Ms;
+  private Long p99Ms;
+  private Long p999Ms;
+  private Long minMs;
+  private Long maxMs;
+  private Double avgMs;
+  private Double stdDevMs;
+
   @CreationTimestamp
   @Column(nullable = false, updatable = false)
   private LocalDateTime startedAt;

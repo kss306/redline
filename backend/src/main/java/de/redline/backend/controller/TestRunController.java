@@ -15,6 +15,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/testrun")
 @RequiredArgsConstructor
@@ -32,8 +34,14 @@ public class TestRunController {
         .body(loadTestService.startTestRun(request));
   }
 
+  @GetMapping
+  @Operation(summary = "Letzte 20 Test-Runs abrufen")
+  public ResponseEntity<List<TestRunResponse>> getRecentTestRuns() {
+    return ResponseEntity.ok(loadTestService.getRecentTestRuns());
+  }
+
   @GetMapping("/{id}")
-  @Operation(summary = "Test-Run abrufen")
+  @Operation(summary = "Test-Run mit Session-Daten abrufen")
   public ResponseEntity<TestRunResponse> getTestRun(@PathVariable Long id) {
     return ResponseEntity.ok(loadTestService.getTestRun(id));
   }

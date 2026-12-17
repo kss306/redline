@@ -1,4 +1,4 @@
-import type {LayaAnswerResult, LayaQuestion} from "./laya"
+import type { LayaAnswerResult, LayaQuestion } from "./laya"
 
 // --- Laya ---
 
@@ -28,6 +28,13 @@ export interface StartTestRunRequest {
   concurrency: number
 }
 
+export interface SessionSampleResponse {
+  sessionIndex: number
+  startMs: number
+  durationMs: number
+  success: boolean
+}
+
 export interface TestRunResponse {
   testRunId: number
   tenantSlug: string
@@ -40,6 +47,15 @@ export interface TestRunResponse {
   throughputPerSecond: number | null
   startedAt: string
   completedAt: string | null
+  p50Ms: number | null
+  p95Ms: number | null
+  p99Ms: number | null
+  p999Ms: number | null
+  minMs: number | null
+  maxMs: number | null
+  avgMs: number | null
+  stdDevMs: number | null
+  sessionSamples: SessionSampleResponse[] | null
 }
 
 // --- Sessions ---

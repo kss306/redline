@@ -12,6 +12,7 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
@@ -30,8 +31,11 @@ class TestRunControllerTest {
   private LoadTestService loadTestService;
 
   private TestRunResponse buildResponse() {
-    return new TestRunResponse(1L, "redline-central", "COMPLETED",
-        20, 5, 20, 0, 450L, 44.4, LocalDateTime.now(), LocalDateTime.now());
+    return new TestRunResponse(
+        1L, "redline-central", "COMPLETED", 20, 5, 20, 0,
+        450L, 44.4, LocalDateTime.now(), LocalDateTime.now(),
+        2L, 5L, 8L, 10L, 1L, 15L, 3.5, 2.1, List.of()
+    );
   }
 
   @Test
@@ -51,8 +55,8 @@ class TestRunControllerTest {
         .andExpect(jsonPath("$.testRunId").value(1))
         .andExpect(jsonPath("$.status").value("COMPLETED"))
         .andExpect(jsonPath("$.successCount").value(20))
-        .andExpect(jsonPath("$.errorCount").value(0))
-        .andExpect(jsonPath("$.throughputPerSecond").isNumber());
+        .andExpect(jsonPath("$.p50Ms").value(2))
+        .andExpect(jsonPath("$.p99Ms").value(8));
   }
 
   @Test
@@ -90,13 +94,25 @@ class TestRunControllerTest {
   }
 
   @Test
-  void getTestRun_shouldReturn200WithTestRunResponse() throws Exception {
+  void getRecentTestRuns_shouldReturn200WithList() throws Exception {
+    when(loadTestService.getRecentTestRuns()).thenReturn(List.of(buildResponse()));
+
+    mockMvc.perform(get("/api/testrun"))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$[0].testRunId").value(1))
+        .andExpect(jsonPath("$[0].status").value("COMPLETED"))
+        .andExpect(jsonPath("$[0].p95Ms").value(5));
+  }
+
+  @Test
+  void getTestRun_shouldReturn200WithSamples() throws Exception {
     when(loadTestService.getTestRun(1L)).thenReturn(buildResponse());
 
     mockMvc.perform(get("/api/testrun/1"))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.testRunId").value(1))
-        .andExpect(jsonPath("$.successCount").value(20));
+        .andExpect(jsonPath("$.p50Ms").value(2))
+        .andExpect(jsonPath("$.sessionSamples").isArray());
   }
 
   @Test
