@@ -41,8 +41,20 @@ export function useTestRunHistory(): UseTestRunHistoryReturn {
   }, [])
 
   useEffect(() => {
-    void refresh()
-  }, [refresh])
+    let cancelled = false
+    async function load(): Promise<void> {
+      setLoadingHistory(true)
+      try {
+        const data = await getRecentTestRuns()
+        if (!cancelled) setRuns(data)
+      } catch { /* silent */ }
+      finally {
+        if (!cancelled) setLoadingHistory(false)
+      }
+    }
+    void load()
+    return () => { cancelled = true }
+  }, [])
 
   return { runs, selectedRun, loadingHistory, loadingDetail, selectRun, setSelectedRun, refresh }
 }
