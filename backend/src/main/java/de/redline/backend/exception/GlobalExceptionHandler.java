@@ -32,7 +32,9 @@ public class GlobalExceptionHandler {
       TenantNotFoundException.class,
       VehicleCategoryNotFoundException.class,
       CustomerNotFoundException.class,
-      RentalStationNotFoundException.class
+      RentalStationNotFoundException.class,
+      SessionNotFoundException.class,
+      TestRunNotFoundException.class
   })
   public ResponseEntity<Map<String, Object>> handleNotFoundException(RuntimeException ex) {
     log.warn("Ressource nicht gefunden: {}", ex.getMessage());
