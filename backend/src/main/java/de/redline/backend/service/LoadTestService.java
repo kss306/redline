@@ -78,8 +78,8 @@ public class LoadTestService {
 
     executor.shutdown();
 
-    long durationMs = System.currentTimeMillis() - startMs;
-    double throughput = durationMs > 0 ? successCount.get() * 1000.0 / durationMs : 0.0;
+    long durationMs = Math.max(1L, System.currentTimeMillis() - startMs);
+    double throughput = successCount.get() * 1000.0 / durationMs;
 
     testRun.setStatus(TestRunStatus.COMPLETED);
     testRun.setSuccessCount(successCount.get());
