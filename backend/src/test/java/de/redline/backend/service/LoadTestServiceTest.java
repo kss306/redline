@@ -11,6 +11,7 @@ import de.redline.backend.exception.TenantNotFoundException;
 import de.redline.backend.exception.TestRunNotFoundException;
 import de.redline.backend.repository.customer.CustomerRepository;
 import de.redline.backend.repository.session.TestRunRepository;
+import de.redline.backend.repository.session.TestRunSessionSampleRepository;
 import de.redline.backend.repository.tenant.TenantRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -20,6 +21,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicLong;
 
@@ -43,6 +45,9 @@ class LoadTestServiceTest {
 
   @Mock
   private TestRunRepository testRunRepository;
+
+  @Mock
+  private TestRunSessionSampleRepository sampleRepository;
 
   @Mock
   private SessionService sessionService;
@@ -77,6 +82,7 @@ class LoadTestServiceTest {
       }
       return e;
     });
+    when(sampleRepository.saveAll(any())).thenReturn(List.of());
     when(sessionService.openSession(eq(42L), eq("redline-central"), anyString()))
         .thenReturn(new SessionStatusResponse(1L, "token", 42L, "redline-central",
             "ACTIVE", LocalDateTime.now(), null));
@@ -89,6 +95,9 @@ class LoadTestServiceTest {
     assertThat(response.durationMs()).isNotNull().isGreaterThanOrEqualTo(0L);
     assertThat(response.throughputPerSecond()).isPositive();
     assertThat(response.testRunId()).isNotNull();
+    assertThat(response.p50Ms()).isNotNull();
+    assertThat(response.p95Ms()).isNotNull();
+    assertThat(response.sessionSamples()).isNotNull().hasSize(5);
     verify(sessionService, times(5)).openSession(eq(42L), eq("redline-central"), anyString());
   }
 
@@ -123,6 +132,7 @@ class LoadTestServiceTest {
       if (e.getId() == null) e.setId(1L);
       return e;
     });
+    when(sampleRepository.saveAll(any())).thenReturn(List.of());
     when(sessionService.openSession(any(), any(), any()))
         .thenThrow(new RuntimeException("Simulated DB overload"));
 
@@ -134,20 +144,25 @@ class LoadTestServiceTest {
   }
 
   @Test
-  void getTestRun_shouldReturnResponse_whenTestRunExists() {
+  void getTestRun_shouldReturnResponseWithSamples_whenTestRunExists() {
     TestRunEntity entity = TestRunEntity.builder()
         .id(1L).tenantSlug("redline-central").status(TestRunStatus.COMPLETED)
         .requestedSessions(10).concurrency(2).successCount(10).errorCount(0)
-        .durationMs(800L).throughputPerSecond(12.5).startedAt(LocalDateTime.now()).build();
+        .durationMs(800L).throughputPerSecond(12.5)
+        .p50Ms(2L).p95Ms(5L).p99Ms(8L).p999Ms(10L)
+        .minMs(1L).maxMs(15L).avgMs(3.5).stdDevMs(2.1)
+        .startedAt(LocalDateTime.now()).build();
 
     when(testRunRepository.findById(1L)).thenReturn(Optional.of(entity));
+    when(sampleRepository.findByTestRunOrderBySessionIndexAsc(entity)).thenReturn(List.of());
 
     TestRunResponse response = loadTestService.getTestRun(1L);
 
     assertThat(response.testRunId()).isEqualTo(1L);
     assertThat(response.status()).isEqualTo("COMPLETED");
-    assertThat(response.successCount()).isEqualTo(10);
-    assertThat(response.throughputPerSecond()).isEqualTo(12.5);
+    assertThat(response.p50Ms()).isEqualTo(2L);
+    assertThat(response.p99Ms()).isEqualTo(8L);
+    assertThat(response.sessionSamples()).isNotNull().isEmpty();
   }
 
   @Test
@@ -156,5 +171,21 @@ class LoadTestServiceTest {
 
     assertThatThrownBy(() -> loadTestService.getTestRun(99L))
         .isInstanceOf(TestRunNotFoundException.class);
+  }
+
+  @Test
+  void getRecentTestRuns_shouldReturnListWithoutSamples() {
+    TestRunEntity entity = TestRunEntity.builder()
+        .id(1L).tenantSlug("redline-central").status(TestRunStatus.COMPLETED)
+        .requestedSessions(20).concurrency(5).successCount(20).errorCount(0)
+        .durationMs(450L).throughputPerSecond(44.4).startedAt(LocalDateTime.now()).build();
+
+    when(testRunRepository.findTop20ByOrderByStartedAtDesc()).thenReturn(List.of(entity));
+
+    var result = loadTestService.getRecentTestRuns();
+
+    assertThat(result).hasSize(1);
+    assertThat(result.getFirst().sessionSamples()).isNull();
+    assertThat(result.getFirst().tenantSlug()).isEqualTo("redline-central");
   }
 }

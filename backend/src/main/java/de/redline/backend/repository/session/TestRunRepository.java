@@ -11,4 +11,6 @@ public interface TestRunRepository extends JpaRepository<TestRunEntity, Long> {
   List<TestRunEntity> findByTenantSlugOrderByStartedAtDesc(String tenantSlug);
 
   List<TestRunEntity> findByStatus(TestRunStatus status);
+
+  List<TestRunEntity> findTop20ByOrderByStartedAtDesc();
 }
